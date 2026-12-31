@@ -8,6 +8,7 @@ import { ScrollProgress } from "@/components/ScrollProgress";
 import { Preloader } from "@/components/Preloader";
 import { CustomCursor } from "@/components/CustomCursor";
 import { ScrollAnimator } from "@/components/ScrollAnimator";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 
 const montserrat = localFont({
   src: "../fonts/Montserrat.woff2",
@@ -113,6 +114,7 @@ export default function RootLayout({
           <ScrollAnimator />
           {children}
         </SmoothScrollProvider>
+        <SpeedInsights />
       </body>
     </html>
   );
