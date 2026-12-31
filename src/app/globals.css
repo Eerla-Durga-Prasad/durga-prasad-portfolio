@@ -1,0 +1,211 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-void: #050505;
+  --bg-obsidian: #0b0b0f;
+  --ember-start: #ff4d00;
+  --ember-end: #ff9a1f;
+  --irid-blue: #5b7cff;
+  --irid-violet: #8b5cf6;
+  --lime-accent: #c6f135;
+  --text-primary: #f5f5f7;
+  --text-muted: #a1a1aa;
+}
+
+/* Recommended Lenis CSS */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+html {
+  background-color: var(--bg-void);
+  color: var(--text-primary);
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--bg-void);
+  color: var(--text-primary);
+  font-family: var(--font-jost), system-ui, -apple-system, sans-serif;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+section[id] {
+  scroll-margin-top: 72px;
+}
+
+main > section {
+  contain: layout paint;
+}
+
+/* Custom selection */
+::selection {
+  background: rgba(255, 77, 0, 0.35);
+  color: #f5f5f7;
+}
+
+/* Glassmorphism surfaces with lower mobile blur cost */
+.glass-panel {
+  background: rgba(15, 15, 22, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 24px;
+  contain: layout paint;
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.14),
+    0 20px 44px -15px rgba(0, 0, 0, 0.7),
+    0 0 30px -15px rgba(91, 124, 255, 0.16);
+}
+
+@supports (backdrop-filter: blur(10px)) or (-webkit-backdrop-filter: blur(10px)) {
+  .glass-panel {
+    background: linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.085) 0%,
+      rgba(255, 255, 255, 0.035) 100%
+    );
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
+}
+
+.glass-pill {
+  background: rgba(16, 16, 22, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.14),
+    0 10px 26px -10px rgba(0, 0, 0, 0.65);
+}
+
+@supports (backdrop-filter: blur(10px)) or (-webkit-backdrop-filter: blur(10px)) {
+  .glass-pill {
+    background: rgba(255, 255, 255, 0.075);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
+}
+
+@media (min-width: 768px) {
+  @supports (backdrop-filter: blur(16px)) or (-webkit-backdrop-filter: blur(16px)) {
+    .glass-panel {
+      background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.08) 0%,
+        rgba(255, 255, 255, 0.03) 100%
+      );
+      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(16px);
+    }
+
+    .glass-pill {
+      background: rgba(255, 255, 255, 0.06);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+    }
+  }
+}
+
+/* Static small tiling film grain overlay (disabled on mobile for 60fps scroll) */
+.film-grain {
+  display: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.045'/%3E%3C/svg%3E");
+  background-size: 120px 120px;
+  background-repeat: repeat;
+  transform: translateZ(0);
+  pointer-events: none;
+}
+
+@media (min-width: 768px) {
+  .film-grain {
+    display: block;
+  }
+}
+
+/* Outlined display typography for footer / giant accents */
+.text-outline-white {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(245, 245, 247, 0.22);
+}
+
+/* Dot-matrix numbers styling */
+.font-dot {
+  font-family: var(--font-doto), "DotGothic16", monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Ambient animated glow keyframes (transform + opacity only) */
+@keyframes emberFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translate3d(2%, -3%, 0) scale(1.06);
+    opacity: 0.78;
+  }
+}
+
+@keyframes violetFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translate3d(-3%, 2%, 0) scale(1.08);
+    opacity: 0.52;
+  }
+}
+
+.animate-ember-float {
+  animation: emberFloat 14s ease-in-out infinite;
+}
+
+.animate-violet-float {
+  animation: violetFloat 18s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ember-float,
+  .animate-violet-float {
+    animation: none !important;
+  }
+}
+
+/* Accessible focus ring */
+:focus-visible {
+  outline: 2px solid #ff9a1f;
+  outline-offset: 3px;
+}
+
+/* Custom scrollbar (subtle dark) */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #050505;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 77, 0, 0.55);
+}

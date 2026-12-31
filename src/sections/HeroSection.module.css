@@ -1,0 +1,106 @@
+@keyframes heroCardFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -12px, 0);
+  }
+}
+
+.infoCardFloat {
+  animation: heroCardFloat 4s ease-in-out infinite;
+  animation-play-state: paused;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .infoCardFloat {
+    animation: none !important;
+    will-change: auto;
+  }
+}
+
+@media (max-width: 767px) {
+  .heroSection.heroSection {
+    align-items: flex-start;
+  }
+
+  .heroSection .heroInner {
+    --mobile-photo-size: clamp(84px, 25vw, 112px);
+    position: relative;
+    gap: 0;
+  }
+
+  .heroSection .tagRow {
+    max-width: calc(100% - (var(--mobile-photo-size) + 12px));
+    min-height: var(--mobile-photo-size);
+    align-content: flex-start;
+  }
+
+  .heroSection .pillOne {
+    padding: 6px 11px;
+    gap: 7px;
+  }
+
+  .heroSection .pillOneText {
+    font-size: 10.5px;
+    letter-spacing: 0.12em;
+    white-space: nowrap;
+  }
+
+  .heroSection .rightCol {
+    position: static;
+    height: 0;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+  }
+
+  .heroSection .rightStage {
+    position: static;
+    max-width: none;
+  }
+
+  .heroSection .photoOuter {
+    position: absolute;
+    top: 0;
+    right: 0;
+    z-index: 15;
+  }
+
+  .heroSection .photoRing {
+    width: var(--mobile-photo-size);
+    height: var(--mobile-photo-size);
+    padding: 4px;
+    box-shadow:
+      0 0 24px -6px rgba(255, 77, 0, 0.32),
+      0 12px 28px -10px rgba(0, 0, 0, 0.85);
+  }
+
+  .heroSection .blobWrapper {
+    top: calc(var(--mobile-photo-size) * -0.3);
+    right: calc(var(--mobile-photo-size) * -0.3);
+    left: auto;
+    width: calc(var(--mobile-photo-size) * 1.6);
+    height: calc(var(--mobile-photo-size) * 1.6);
+    opacity: 0.6;
+    z-index: 5;
+  }
+
+  .heroSection .infoCard {
+    display: none;
+  }
+}
+
+@media (max-width: 374px) {
+  .heroSection .pillOne {
+    padding: 5px 10px;
+    gap: 6px;
+  }
+
+  .heroSection .pillOneText {
+    font-size: 9.5px;
+    letter-spacing: 0.09em;
+  }
+}
